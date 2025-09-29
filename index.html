@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca Virtual Autotrónica</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="scripts.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Biblioteca Virtual Autotrónica</h1>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#usuarios">Usuarios</a></li>
+        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#foro">Foro</a></li>
+        <li><a href="#simulador">Simulador</a></li>
+        <li><a href="#fabricantes">Fabricantes</a></li>
+        <li><a href="#busqueda">Búsqueda</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="inicio">
+    <h2>Bienvenido</h2>
+    <p>Esta plataforma apoya a estudiantes y docentes en el aprendizaje técnico de autotrónica.</p>
+    <img src="logo.png" alt="Logo Autotrónica" width="200">
+  </section>
+
+  <section id="usuarios">
+    <h2>Usuarios</h2>
+    <form>
+      <label>Nombre:</label>
+      <input type="text" placeholder="Ingresa tu nombre"><br>
+      <label>Email:</label>
+      <input type="email" placeholder="Ingresa tu correo"><br>
+      <label>Tipo:</label>
+      <select>
+        <option>Estudiante</option>
+        <option>Docente</option>
+      </select><br>
+      <button type="submit">Registrarse</button>
+    </form>
+  </section>
+
+  <section id="recursos">
+    <h2>Recursos</h2>
+    <article>
+      <h3>Manual de Motor</h3>
+      <p>Manual con especificaciones técnicas del fabricante.</p>
+      <a href="manual.pdf" download>Descargar</a>
+    </article>
+    <article>
+      <h3>Video Tutorial</h3>
+      <video controls width="300">
+        <source src="tutorial.mp4" type="video/mp4">
+        Tu navegador no soporta video.
+      </video>
+    </article>
+    <article>
+      <h3>Diagramas Eléctrico</h3>
+      
+      <img src="diagrama.png" alt="Diagrama eléctrico" width="300">
+      <p>Manual con diagramas eléctricos del fabricante.</p>
+      <a href="electrico.PDF" download>Descargar</a>
+    </article>
+  </section>
+
+  <section id="foro">
+    <h2>Foro de Discusión</h2>
+    <form onsubmit="agregarComentario(); return false;">
+      <label>Título:</label>
+      <input type="text" id="titulo"><br>
+      <label>Comentario:</label>
+      <textarea id="comentario"></textarea><br>
+      <button type="submit">Publicar</button>
+    </form>
+    <div id="publicaciones"></div>
+  </section>
+
+  <section id="simulador">
+    <h2>Simulador</h2>
+    <label>Selecciona modelo:</label>
+    <select>
+      <option>Modelo A - 2020</option>
+      <option>Modelo B - 2021</option>
+      <option>Modelo C - 2022</option>
+    </select><br>
+    <button onclick="iniciarSimulacion()">Iniciar Sesión de Simulación</button>
+    <p id="resultadoSimulador"></p>
+  </section>
+
+  <section id="fabricantes">
+    <h2>Fabricantes</h2>
+    <ul>
+      <li>Fabricante A - contacto@a.com</li>
+      <li>Fabricante B - contacto@b.com</li>
+    </ul>
+  </section>
+
+  <section id="busqueda">
+    <h2>Búsqueda de Recursos</h2>
+    <input type="text" id="query" placeholder="Buscar...">
+    <button onclick="buscarRecurso()">Buscar</button>
+    <div id="resultadosBusqueda"></div>
+  </section>
+
+  <footer>
+    <p>© 2025 Biblioteca Virtual Autotrónica</p>
+  </footer>
+</body>
+</html>
