@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca Virtual Autotrónica</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script defer>
+    function agregarComentario() {
+      const titulo = document.getElementById("titulo").value.trim();
+      const comentario = document.getElementById("comentario").value.trim();
+
+      if (titulo === "" || comentario === "") {
+        alert("Por favor completa ambos campos.");
+        return;
+      }
+
+      const nuevaPublicacion = {
+        titulo: titulo,
+        comentario: comentario,
+        fecha: new Date().toLocaleString()
+      };
+
+      const publicaciones = JSON.parse(localStorage.getItem("foro")) || [];
+      publicaciones.push(nuevaPublicacion);
+      localStorage.setItem("foro", JSON.stringify(publicaciones));
+      mostrarPublicaciones();
+      document.getElementById("titulo").value = "";
+      document.getElementById("comentario").value = "";
+    }
+
+    function mostrarPublicaciones() {
+      const publicaciones = JSON.parse(localStorage.getItem("foro")) || [];
+      const contenedor = document.getElementById("publicaciones");
+      contenedor.innerHTML = "";
+      publicaciones.forEach((pub, index) => {
+        const div = document.createElement("div");
+        div.classList.add("publicacion");
+        div.innerHTML = `
+          <h3>${pub.titulo}</h3>
+          <p>${pub.comentario}</p>
+          <small>Publicado el: ${pub.fecha}</small>
+          <button onclick="eliminarPublicacion(${index})">Eliminar</button>
+        `;
+        contenedor.appendChild(div);
+      });
+      if (publicaciones.length === 0) {
+        contenedor.innerHTML = "<p>No hay publicaciones aún.</p>";
+      }
+    }
+
+    function eliminarPublicacion(index) {
+      const publicaciones = JSON.parse(localStorage.getItem("foro")) || [];
+      publicaciones.splice(index, 1);
+      localStorage.setItem("foro", JSON.stringify(publicaciones));
+      mostrarPublicaciones();
+    }
+
+    window.onload = mostrarPublicaciones;
+
+    function iniciarSimulacion() {
+      document.getElementById("resultadoSimulador").textContent =
+        "Simulación iniciada correctamente.";
+    }
+
+    function buscarRecurso() {
+      const query = document.getElementById("query").value.trim().toLowerCase();
+      const resultados = document.getElementById("resultadosBusqueda");
+      resultados.innerHTML = "";
+      if (query === "") {
+        resultados.innerHTML = "<p>Por favor, escribe algo para buscar.</p>";
+        return;
+      }
+      const recursos = ["manual de motor", "video tutorial", "diagrama eléctrico"];
+      const encontrados = recursos.filter(r => r.includes(query));
+      if (encontrados.length > 0) {
+        encontrados.forEach(r => {
+          resultados.innerHTML += `<p>🔍 Recurso encontrado: ${r}</p>`;
+        });
+      } else {
+        resultados.innerHTML = "<p>No se encontraron resultados.</p>";
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Biblioteca Virtual Autotrónica</h1>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#usuarios">Usuarios</a></li>
+        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#foro">Foro</a></li>
+        <li><a href="#simulador">Simulador</a></li>
+        <li><a href="#fabricantes">Fabricantes</a></li>
+        <li><a href="#busqueda">Búsqueda</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="inicio">
+    <h2>Bienvenido</h2>
+    <p>Esta plataforma apoya a estudiantes y docentes en el aprendizaje técnico de autotrónica.</p>
+    <img src="logo.PNG" alt="Logo Autotrónica" width="200">
+  </section>
+
+  <section id="usuarios">
+    <h2>Usuarios</h2>
+    <form>
+      <label>Nombre:</label>
+      <input type="text" placeholder="Ingresa tu nombre"><br>
+      <label>Email:</label>
+      <input type="email" placeholder="Ingresa tu correo"><br>
+      <label>Tipo:</label>
+      <select>
+        <option>Estudiante</option>
+        <option>Docente</option>
+      </select><br>
+      <button type="submit">Registrarse</button>
+    </form>
+  </section>
+
+  <section id="recursos">
+    <h2>Recursos</h2>
+    <article>
+      <h3>Manual de Motor</h3>
+      <p>Manual con especificaciones técnicas del fabricante.</p>
+      <a href="manual.pdf" download>Descargar</a>
+    </article>
+    <article>
+      <h3>Video Tutorial</h3>
+      <video controls width="300">
+        <source src="tutorial.mp4" type="video/mp4">
+        Tu navegador no soporta video.
+      </video>
+    </article>
+    <article>
+      <h3>Diagrama Eléctrico</h3>
+      <img src="diagrama.png" alt="Diagrama eléctrico" width="300">
+      <p>Manual con diagramas eléctricos del fabricante.</p>
+      <a href="electrico.pdf" download>Descargar</a>
+    </article>
+  </section>
+
+  <section id="foro">
+    <h2>Foro de Discusión</h2>
+    <form onsubmit="agregarComentario(); return false;">
+      <label>Título:</label>
+      <input type="text" id="titulo" placeholder="Escribe el título"><br>
+      <label>Comentario:</label>
+      <textarea id="comentario" placeholder="Escribe tu comentario"></textarea><br>
+      <button type="submit">Publicar</button>
+    </form>
+    <div id="publicaciones"></div>
+  </section>
+
+  <section id="simulador">
+    <h2>Simulador</h2>
+    <label>Selecciona modelo:</label>
+    <select>
+      <option>Modelo A - 2020</option>
+      <option>Modelo B - 2021</option>
+      <option>Modelo C - 2022</option>
+    </select><br>
+    <button onclick="iniciarSimulacion()">Iniciar Sesión de Simulación</button>
+    <p id="resultadoSimulador"></p>
+  </section>
+
+  <section id="fabricantes">
+    <h2>Fabricantes</h2>
+    <ul>
+      <li>Fabricante A - contacto@a.com</li>
+      <li>Fabricante B - contacto@b.com</li>
+    </ul>
+  </section>
+
+  <section id="busqueda">
+    <h2>Búsqueda de Recursos</h2>
+    <input type="text" id="query" placeholder="Buscar...">
+    <button onclick="buscarRecurso()">Buscar</button>
+    <div id="resultadosBusqueda"></div>
+  </section>
+
+  <footer>
+    <p>© 2025 Biblioteca Virtual Autotrónica</p>
+  </footer>
+</body>
+</html>
